@@ -90,13 +90,34 @@ The backend will start on `http://localhost:5000`
 ### Start the Frontend
 ```bash
 cd frontend
-npm start
+npm run dev
 ```
-The frontend will start on `http://localhost:3000`
+The frontend will start on `http://localhost:5173`
+
+## 📦 Docker
+
+### Build the Docker image
+From the repository root:
+```bash
+docker build -t server .
+```
+
+### Run the Docker container
+Expose the backend port from the container to a host port:
+```bash
+docker run -p 3000:5000 server
+```
+Then open `http://localhost:3000` in your browser.
+
+If port `3000` is already in use, choose another host port:
+```bash
+docker run -p 3001:5000 server
+```
+Then open `http://localhost:3001`.
 
 ## 🎯 Usage
 
-1. Open your browser and navigate to `http://localhost:3000`
+1. Open your browser and navigate to `http://localhost:5173`
 2. Type your message in the input field
 3. Press Enter or click the send button
 4. The AI will respond with:

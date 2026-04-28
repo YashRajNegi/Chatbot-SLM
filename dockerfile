@@ -1,0 +1,23 @@
+FROM node:20-alpine AS frontend-builder
+
+COPY  ./frontend  /app
+
+WORKDIR /app
+
+RUN npm install
+
+RUN npm run build
+
+# BUILD BACKEND
+
+FROM node:20-alpine 
+
+COPY  ./backend  /app
+
+WORKDIR /app
+
+RUN npm install
+
+COPY --from=frontend-builder /app/dist /app/public
+
+CMD ["node","index.js"]
